@@ -1,113 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
 @import "tailwindcss";
 @config '../tailwind.config.js';
 @custom-variant dark (&:where(.dark, .dark *));
 
-
-
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: 'IBM Plex Sans', system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
+  color-scheme: dark;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --background: rgb(15, 23, 42);        /* Dark blue-gray */
-  --foreground: rgb(241, 245, 249);     /* Light gray */
-  
-  --card: rgb(15, 23, 42);
-  --card-foreground: rgb(241, 245, 249);
-  
-  --popover: rgb(15, 23, 42);
-  --popover-foreground: rgb(241, 245, 249);
-  
-  --primary: rgb(241, 245, 249);
-  --primary-foreground: rgb(30, 41, 59);
-  
-  --secondary: rgb(30, 41, 59);         /* Lighter blue-gray */
-  --secondary-foreground: rgb(241, 245, 249);
-  
-  --muted: rgb(30, 41, 59);
-  --muted-foreground: rgb(148, 163, 184);
-  
-  --accent: rgb(30, 41, 59);
-  --accent-foreground: rgb(241, 245, 249);
-  
-  --destructive: rgb(127, 29, 29);      /* Dark red */
-  --destructive-foreground: rgb(241, 245, 249);
-  
-  --border: rgb(30, 41, 59);
-  --input: rgb(30, 41, 59);
-  --ring: rgb(203, 213, 225);
-  
-  --radius: 0.5rem;
+  /* Core palette */
+  --ink: #10161F;
+  --panel: #1A2332;
+  --paper: #EEE8DA;
+  --brass: #C99A3D;
+  --teal: #4F9D93;
+  --slate: #7C8798;
+
+  --background: var(--ink);
+  --foreground: var(--paper);
+
+  --card: var(--panel);
+  --card-foreground: var(--paper);
+
+  --primary: var(--brass);
+  --primary-foreground: var(--ink);
+
+  --secondary: var(--panel);
+  --secondary-foreground: var(--paper);
+
+  --muted: var(--panel);
+  --muted-foreground: var(--slate);
+
+  --accent: var(--teal);
+  --border: rgba(124, 135, 152, 0.27);
+
+  --radius: 0.75rem;
 }
 
 @layer base {
-  html, body {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
     overflow-x: hidden;
     position: relative;
     width: 100%;
-  }
-
-  a {
-    font-weight: 500;
-    color: #646cff;
-    text-decoration: inherit;
-  }
-  a:hover {
-    color: #535bf2;
   }
 
   body {
     margin: 0;
     min-width: 320px;
     min-height: 100vh;
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--ink);
+    color: var(--paper);
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
   }
 
-  h1 {
-    font-size: 3.2em;
-    line-height: 1.1;
+  h1,
+  h2,
+  h3 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    line-height: 1.15;
   }
 
-  button {
-    border-radius: 8px;
-    border: 1px solid transparent;
-    padding: 0.6em 1.2em;
-    font-size: 1em;
+  a {
     font-weight: 500;
-    font-family: inherit;
-    background-color: #1a1a1a;
-    cursor: pointer;
-    transition: border-color 0.25s;
-  }
-  button:hover {
-    border-color: #646cff;
-  }
-  button:focus,
-  button:focus-visible {
-    outline: 4px auto -webkit-focus-ring-color;
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
+    color: var(--teal);
+    text-decoration: inherit;
+    transition: color 0.2s;
   }
   a:hover {
-    color: #747bff;
+    color: var(--brass);
   }
+
   button {
-    background-color: #f9f9f9;
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  input[type='range'] {
+    accent-color: var(--brass);
+    height: 4px;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
   }
 }
 
+@layer utilities {
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+  .font-mono-num {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  .eyebrow {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+}
