@@ -872,9 +872,9 @@ const SaaSCalculator: React.FC = () => {
                 if (state.customersPerMonth !== null) return;
                 patch({ targetIncome: v });
               }}
-              min={1000}
+              min={500}
               max={100000}
-              step={1000}
+              step={500}
               prefix="$"
               disabled={state.customersPerMonth !== null}
               hint={
@@ -887,9 +887,9 @@ const SaaSCalculator: React.FC = () => {
               label="Average user payment / month"
               value={state.avgMonthlyRevenue}
               onChange={(v) => patch({ avgMonthlyRevenue: v })}
-              min={10}
+              min={1}
               max={500}
-              step={5}
+              step={1}
               prefix="$"
               hint={state.plans.length > 0 ? 'Overridden by revenue plans below' : undefined}
             />
@@ -899,7 +899,7 @@ const SaaSCalculator: React.FC = () => {
               onChange={(v) => patch({ cac: v })}
               min={0}
               max={500}
-              step={10}
+              step={5}
               prefix="$"
             />
             <div className="md:col-span-2 lg:col-span-3">
@@ -948,7 +948,7 @@ const SaaSCalculator: React.FC = () => {
               onChange={(v) => patch({ fixedCostsPerMonth: v })}
               min={0}
               max={100000}
-              step={1000}
+              step={100}
               prefix="$"
               hint="Salaries, rent, tooling — doesn't scale with users"
             />
@@ -958,7 +958,7 @@ const SaaSCalculator: React.FC = () => {
               onChange={(v) => patch({ socialAdsPerMonth: v })}
               min={0}
               max={50000}
-              step={500}
+              step={50}
               prefix="$"
               hint="Folded into blended CAC"
             />
@@ -968,7 +968,7 @@ const SaaSCalculator: React.FC = () => {
               onChange={(v) => patch({ infrastructureCostPerMonth: v })}
               min={0}
               max={50000}
-              step={250}
+              step={50}
               prefix="$"
               hint="Hosting, servers, third-party services — counts against gross margin"
             />
@@ -978,7 +978,7 @@ const SaaSCalculator: React.FC = () => {
               onChange={(v) => patch({ supportCostPerUser: v })}
               min={0}
               max={50}
-              step={1}
+              step={0.5}
               prefix="$"
               hint="Per active user — counts against gross margin"
             />
@@ -988,7 +988,7 @@ const SaaSCalculator: React.FC = () => {
               onChange={(v) => patch({ startingCash: v })}
               min={0}
               max={1000000}
-              step={10000}
+              step={500}
               prefix="$"
               hint="Bank balance at month 0 — drives runway"
             />
